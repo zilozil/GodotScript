@@ -1,0 +1,93 @@
+#gs-bar {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  z-index: 2147483647;
+  width: 300px;
+  background: #14161f;
+  color: #e8eaf2;
+  border: 1px solid #2c3040;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+#gs-bar .gs-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#gs-bar .gs-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#gs-bar .gs-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #555;
+  flex: none;
+}
+
+#gs-bar .gs-green {
+  background: #37d67a;
+}
+
+#gs-bar .gs-yellow {
+  background: #f2b13d;
+}
+
+#gs-bar .gs-red {
+  background: #ef5b5b;
+}
+
+#gs-bar textarea#gs-task {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1d2030;
+  color: #e8eaf2;
+  border: 1px solid #2c3040;
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+#gs-bar .gs-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#gs-bar button {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #2c3040;
+  background: #232739;
+  color: #e8eaf2;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#gs-bar button:hover:not(:disabled) {
+  background: #2d3250;
+}
+
+#gs-bar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#gs-bar #gs-status {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #9aa1b5;
+  word-break: break-word;
+}
