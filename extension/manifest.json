@@ -3,9 +3,18 @@
   "name": "GodotScript",
   "version": "0.1.0",
   "description": "Drive the Godot editor from your AI chat. Works with Mistral and DeepSeek on Linux via a local bridge.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "godotscript@zilozil.dev",
+      "strict_min_version": "109.0"
+    }
+  },
   "permissions": ["storage"],
   "host_permissions": ["http://127.0.0.1:8766/*"],
-  "background": { "service_worker": "background.js" },
+  "background": {
+    "scripts": ["background.js"],
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": ["https://chat.mistral.ai/*"],

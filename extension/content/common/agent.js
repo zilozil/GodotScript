@@ -23,9 +23,14 @@
     if (stop) stop.disabled = !running;
   }
 
+  function runtimeSend(msg) {
+    const api = globalThis.browser || chrome;
+    return api.runtime.sendMessage(msg);
+  }
+
   function rpc(tool, args) {
-    return chrome.runtime.sendMessage({ type: "rpc", tool, args: args || {} }).then((r) => {
-      if (!r) throw new Error("background worker returned nothing");
+    return runtimeSend({ type: "rpc", tool, args: args || {} }).then((r) => {
+      if (!r) throw new Error("background page returned nothing");
       return r;
     });
   }
@@ -79,7 +84,7 @@
     nudges = 0;
     setButtons();
     try {
-      const health = await chrome.runtime.sendMessage({ type: "health" });
+      const health = await runtimeSend({ type: "health" });
       if (!health || !health.ok) {
         throw new Error("bridge not reachable - run ./install/start.sh");
       }
@@ -159,7 +164,7 @@
 
   async function refreshHealth() {
     try {
-      const h = await chrome.runtime.sendMessage({ type: "health" });
+      const h = await runtimeSend({ type: "health" });
       const dot = el("gs-dot");
       if (!h || !h.ok) {
         status("bridge: not running (./install/start.sh)");

@@ -1,6 +1,7 @@
 const BRIDGE = "http://127.0.0.1:8766";
+const api = globalThis.browser || chrome;
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg && msg.type === "rpc") {
     fetch(`${BRIDGE}/rpc`, {
       method: "POST",

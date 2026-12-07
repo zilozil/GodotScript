@@ -16,7 +16,7 @@ No API key, no credits, no subscription. Everything runs on `127.0.0.1` on your 
 - Linux
 - Godot 4.2+ (4.3+ recommended)
 - Python 3.8+ (stdlib only — nothing to pip-install)
-- Chrome, Chromium, Edge, or any MV3 browser
+- Firefox 109+ or Chrome / Chromium / Edge (MV3)
 
 ## Setup (3 steps)
 
@@ -40,12 +40,27 @@ Custom port: `./install/start.sh 9000` (also update `extension/background.js` an
 
 ### 3. Load the extension
 
+#### Firefox
+
+1. Open `about:debugging#/runtime/this-firefox`
+2. Click **Load Temporary Add-on...** → select `extension/manifest.json`
+3. Grant site access: open `about:addons` → **GodotScript** → **Permissions** tab → enable **Access your data for chat.mistral.ai** and **chat.deepseek.com** (Firefox MV3 does not grant host permissions automatically)
+4. Open [chat.mistral.ai](https://chat.mistral.ai) or [chat.deepseek.com](https://chat.deepseek.com) (reload the tab once)
+
+Notes for Firefox:
+
+- Temporary add-ons are removed when Firefox closes — reload via `about:debugging` after restarting, or use **Firefox Developer Edition / Nightly** with `xpinstall.signatures.required = false` (in `about:config`) to install it permanently without signing.
+- If the panel does not appear, the host permission was not granted — check step 3.
+
+#### Chrome / Chromium / Edge
+
 1. Open `chrome://extensions`
 2. Enable **Developer mode**
 3. **Load unpacked** → select the `extension/` folder
-4. Open [chat.mistral.ai](https://chat.mistral.ai) or [chat.deepseek.com](https://chat.deepseek.com) — a **GodotScript** panel appears bottom-right with a connection dot (green = bridge + Godot both reachable)
 
 Type what you want built (e.g. *"a 2D platformer with a player that can double-jump"*), press **▶ Start**, and watch it drive your editor. **■ Stop** aborts the loop at any time.
+
+A **GodotScript** panel appears bottom-right with a connection dot (green = bridge + Godot both reachable, yellow = plugin disabled, red = bridge not running).
 
 ## What the AI can do
 
@@ -73,7 +88,7 @@ The agent loop: the extension sends your task + a protocol prompt; the AI replie
 
 - **Red dot / "bridge not reachable"** — `./install/start.sh` is not running, or the port changed. Run it in a terminal and keep it open.
 - **Yellow dot / "plugin not enabled"** — enable the plugin in Project Settings, or the Godot editor was opened before the port was free.
-- **The panel never appears** — check `chrome://extensions` → GodotScript → service worker console for errors, and confirm the URL is `https://chat.mistral.ai/*` or `https://chat.deepseek.com/*`.
+- **The panel never appears** — Firefox: grant host permissions in `about:addons` → GodotScript → **Permissions**, then reload the chat tab. Chrome: check the GodotScript service-worker console under `chrome://extensions` for errors, and confirm the URL is `https://chat.mistral.ai/*` or `https://chat.deepseek.com/*`.
 - **The AI replies but nothing happens** — chat UIs change frequently. Edit the CSS selectors at the top of `extension/content/adapters/<site>.js` (`ASSISTANT_SELECTORS`, and the input lookup in `findInput`) to match the current DOM, then reload the extension.
 - **Port already in use** — run `./install/start.sh 8767` and change the port in `extension/background.js`.
 
