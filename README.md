@@ -20,10 +20,20 @@ No API key, no credits, no subscription. Everything runs on `127.0.0.1` on your 
 
 ## Setup (3 steps)
 
-### 1. Install the Godot plugin
+### 1. Add the addon to your Godot project
 
 ```bash
+mkdir -p <your-godot-project>/addons
 cp -r addon/godotscript <your-godot-project>/addons/
+```
+
+`<your-godot-project>` is the folder containing your project's `project.godot`. When done, this must exist:
+
+```
+<your-godot-project>/addons/godotscript/plugin.cfg
+<your-godot-project>/addons/godotscript/plugin.gd
+<your-godot-project>/addons/godotscript/server.gd
+<your-godot-project>/addons/godotscript/commands.gd
 ```
 
 Then in Godot: **Project → Project Settings → Plugins → GodotScript → Enable**.
