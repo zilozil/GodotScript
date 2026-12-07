@@ -18,26 +18,48 @@
   }
 
   function setText(el, text) {
-    if (el.tagName === "TEXTAREA") {
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
-      setter.call(el, text);
+    el.focus();
+    if (el.tagName === "TEXTAREA" || el.tagName === "INPUT") {
+      const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, text);
       el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
     } else {
-      el.focus();
-      el.textContent = text;
-      el.dispatchEvent(new InputEvent("input", { bubbles: true, data: text, inputType: "insertText" }));
+      document.execCommand("selectAll", false, null);
+      document.execCommand("insertText", false, text);
+      el.dispatchEvent(new InputEvent("input", { bubbles: true }));
     }
   }
 
-  function clickSend(el) {
-    const container = el.closest("form") || el.parentElement || document;
-    const buttons = [...container.querySelectorAll("div[role='button'], button")].filter(
-      (b) => !b.disabled && b.getAttribute("aria-disabled") !== "true"
+  function composerOf(el) {
+    return (
+      el.closest("form") ||
+      el.closest("[class*='composer' i], [class*='input-container' i], [class*='chat-input' i]") ||
+      el.parentElement ||
+      document
     );
-    const btn = buttons[buttons.length - 1];
-    if (btn) {
-      btn.click();
-      return;
+  }
+
+  function clickSend(el) {
+    const scopes = [composerOf(el), el.closest("main") || document, document];
+    for (const scope of scopes) {
+      const byLabel = [
+        ...scope.querySelectorAll("button[aria-label*='send' i], button[type='submit'], div[role='button'][aria-label*='send' i]")
+      ].find((b) => !b.disabled && b.getAttribute("aria-disabled") !== "true");
+      if (byLabel) {
+        byLabel.click();
+        return;
+      }
+    }
+    for (const scope of scopes) {
+      const iconButtons = [...scope.querySelectorAll("div[role='button'], button")].filter(
+        (b) => !b.disabled && b.getAttribute("aria-disabled") !== "true" && b.querySelector("svg")
+      );
+      const btn = iconButtons[iconButtons.length - 1];
+      if (btn) {
+        btn.click();
+        return;
+      }
     }
     el.focus();
     el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));

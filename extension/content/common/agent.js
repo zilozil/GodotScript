@@ -40,6 +40,17 @@
     return { count: texts.length, last: texts.length ? texts[texts.length - 1] : "" };
   }
 
+  function inputHasText() {
+    try {
+      const el = window.GS_ADAPTER.findInput();
+      if (!el) return false;
+      const v = el.tagName === "TEXTAREA" || el.tagName === "INPUT" ? el.value : el.textContent || "";
+      return v.trim().length > 0;
+    } catch (e) {
+      return false;
+    }
+  }
+
   async function waitForReply(prev) {
     const t0 = Date.now();
     let last = null;
@@ -93,6 +104,10 @@
       }
       status("connected, sending task");
       window.GS_ADAPTER.sendUserMessage(window.GS_PROTOCOL.buildFirstMessage(task));
+      await sleep(900);
+      if (inputHasText()) {
+        status("typed into the chat but NOT submitted - press Enter in the chat box once");
+      }
       let prev = snapshot();
       while (running) {
         if (steps >= MAX_STEPS) {
