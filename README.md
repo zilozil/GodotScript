@@ -1,0 +1,2 @@
+# GodotScript
+GodotScript
